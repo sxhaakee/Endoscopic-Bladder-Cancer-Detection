@@ -254,7 +254,7 @@ It is not a medical device, and must not be used as a substitute for professiona
 
 ---
 
-## NEW: Disease Classifier — Numerical CSV Model (Workflow B)
+## Tabular Disease Classifier (CSV features)
 
 The existing image model is fully preserved. This section explains the new addition.
 
@@ -278,7 +278,7 @@ These models are kept separate — the image dataset and CSV dataset have no ver
 
 > These are disease categories, NOT five types of cancer.
 
-### Actual evaluation results (honest)
+### Evaluation results
 
 | Metric | Value |
 |---|---|
@@ -309,14 +309,3 @@ curl -X POST http://127.0.0.1:5050/predict-tabular \
   -H "Content-Type: application/json" \
   -d '{"age": 65, "gender": 1, "Creatinine": 1.2}' | python3 -m json.tool
 ```
-
-### New files added
-
-| File | Purpose |
-|---|---|
-| `train_tabular_model.py` | Training script |
-| `tabular_predict.py` | Inference module |
-| `inspect_dataset.py` | Dataset inspection |
-| `models/tabular_pipeline.pkl` | Saved model |
-| `models/tabular_meta.json` | Metadata |
-| `models/confusion_matrix.png` | Confusion matrix |
